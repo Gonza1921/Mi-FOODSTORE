@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>SANTA JULIA BURGUERS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contacto.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/sobre.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="../js/cart.js"></script> 
+    <script src="../auth.js"></script>
+    <script src="../app.js"></script>
+
+
+</head>
+<body>
+    <header>
+        <h1>🍔 SANTA JULIA</h1>
+        <nav>
+            <ul>
+        
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="sobre.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="register.html">Registrarme</a></li>
+        <li><a href="login.html">Iniciar sesión</a></li>
+      
+            </ul>
+        </nav>
+        <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+          🛒 <span id="cartCount" class="cart-count">0</span>
+        </button>
+
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h2>Bienvenido a La Buena Hamburguesería</h2>
+            <p>Las mejores hamburguesas artesanales de la ciudad. Ingredientes frescos , pan casero y mucho sabor. </p>
+
+            <img src="../img/HAMBURGUESA.jpg" alt="Img icono local " width="400">
+
+            <div>
+                <a href="menu.html">Ver menu</a>
+                <a href="contacto.html">Hacer pedido</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart sidebar -->
+<aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+  <div class="cart-header">
+    <h3>Tu pedido</h3>
+    <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items">
+    <!-- items añadidos dinámicamente -->
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-summary">
+      <div>Subtotal: <span id="cartSubtotal">$0.00</span></div>
+      <div>Total: <strong id="cartTotal">$0.00</strong></div>
+    </div>
+
+    <div class="cart-actions">
+      <button id="clearCart" class="cart-action">Vaciar carrito</button>
+      <button id="checkoutBtn" class="cart-action primary">Finalizar pedido</button>
+    </div>
+  </div>
+</aside>
+
+<!-- overlay -->
+<div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+
+
+    <footer>
+        <p>© 2025 La Buena Hamburguesería</p>
+    </footer>
+    
+</body>
+</html>

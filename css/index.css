@@ -1,0 +1,27 @@
+/* ======== SECCIÓN INICIO ======== */
+#inicio {
+  text-align: center;
+}
+
+#inicio img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  margin: 20px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#inicio a {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  background-color: var(--color-secundario);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+#inicio a:hover {
+  background-color: var(--color-resalte);
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menú | Santa Julia Burgers</title>
+
+  <!-- CSS: ajustar rutas si tus archivos están en otra ubicación -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+  <header>
+    <div class="container-header">
+      <h1>🍔 SANTA JULIA</h1>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.HTML">Inicio</a></li>
+          <li><a href="menu.html" aria-current="page">Menú</a></li>
+          <li><a href="sobre.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón del carrito (necesario para ver el contador y abrir el sidebar) -->
+      <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">🛒 <span id="cartCount" class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu">
+      <h2>Nuestro Menú</h2>
+
+      <div class="menu-grid">
+        <article class="menu-item" data-price="1200">
+          <figure>
+            <img src="../img/santa-julia-burga.jpg" alt="Hamburguesa Santa Julia">
+          </figure>
+
+          <h3>Santa Julia</h3>
+          <p>Carne 180g, queso cheddar, lechuga, tomate y salsa especial.</p>
+
+          <p class="price">$1.200</p>
+
+          <!-- btn-comprar con clase obligatoria; data-price opcional -->
+          <button class="btn-comprar" data-price="1200">🛒 Comprar</button>
+        </article>
+
+        <article class="menu-item" data-price="1450">
+          <figure>
+            <img src="../img/bbq-bacon.jpg" alt="Hamburguesa BBQ Bacon">
+          </figure>
+
+          <h3>BBQ Bacon</h3>
+          <p>Tocino crocante, cebolla caramelizada y salsa barbacoa.</p>
+
+          <p class="price">$1.450</p>
+          <button class="btn-comprar" data-price="1450">🛒 Comprar</button>
+        </article>
+
+        <article class="menu-item" data-price="1100">
+          <figure>
+            <img src="../img/veggie-julia.jpg" alt="Hamburguesa Veggie Julia">
+          </figure>
+
+          <h3>Veggie Julia</h3>
+          <p>Hamburguesa vegetal, pepinillos, tomate cherry, palta y alioli con semillas.</p>
+
+          <p class="price">$1.100</p>
+          <button class="btn-comprar" data-price="1100">🛒 Comprar</button>
+        </article>
+
+        <article class="menu-item" data-price="1600">
+          <figure>
+            <img src="../img/triple-cheese.jpg" alt="Hamburguesa Triple Cheese">
+          </figure>
+
+          <h3>Triple Cheese</h3>
+          <p>Doble carne, triple queso y pan artesanal.</p>
+
+          <p class="price">$1.600</p>
+          <button class="btn-comprar" data-price="1600">🛒 Comprar</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 La Buena Hamburguesería</p>
+  </footer>
+
+  <!-- Contenedor del carrito + overlay (si no los pusiste aún, pegá los bloques que te di antes justo antes de </body>) -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal: <span id="cartSubtotal">$0.00</span></div>
+        <div>Total: <strong id="cartTotal">$0.00</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button id="clearCart" class="cart-action">Vaciar carrito</button>
+        <button id="checkoutBtn" class="cart-action primary">Finalizar pedido</button>
+      </div>
+    </div>
+  </aside>
+  <div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <!-- JS: ajustá la ruta si corresponde -->
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script> <!-- si usás autenticación -->
+</body>
+</html>

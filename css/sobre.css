@@ -1,0 +1,11 @@
+
+#sobre {
+  background-color: var(--color-acento);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+#sobre p {
+  font-size: 1.1em;
+}

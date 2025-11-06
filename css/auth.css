@@ -1,0 +1,50 @@
+/* css/auth.css - estilos simples para register/login */
+.auth-card {
+  max-width: 480px;
+  margin: 36px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.auth-card h2 {
+  color: var(--color-primario);
+  margin-bottom: 12px;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.auth-card .muted {
+  margin-top: 12px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 16px;
+  background: var(--color-secundario);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--color-resalte);
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <title>Registro | SANTA JULIA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header>
+    <h1>🍔 La Buena Hamburguesería</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+    
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-card">
+      <h2>Crear una cuenta</h2>
+
+      <form id="registerForm" autocomplete="off">
+        <label for="r-name">Nombre completo</label>
+        <input type="text" id="r-name" name="name" required>
+
+        <label for="r-email">Email</label>
+        <input type="email" id="r-email" name="email" required>
+
+        <label for="r-phone">Teléfono (opcional)</label>
+        <input type="text" id="r-phone" name="phone">
+
+        <label for="r-pass">Contraseña</label>
+        <input type="password" id="r-pass" name="password" minlength="6" required>
+
+        <label for="r-pass2">Confirmar contraseña</label>
+        <input type="password" id="r-pass2" name="password2" minlength="6" required>
+
+        <button type="submit" class="btn-primary">Registrarme</button>
+
+        <p class="muted">¿Ya tenés cuenta? <a href="login.html">Iniciar sesión</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 La Buena Hamburguesería</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacto / Pedido | Santa Julia Burgers</title>
+
+  <!-- Ajustá las rutas si tus carpetas están en otro lugar -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/contacto.css">
+</head>
+<body>
+  <header>
+    <div class="container-header">
+      <h1>🍔 SANTA JULIA</h1>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.HTML">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="sobre.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- botón carrito (asegurate de tenerlo en los otros html también) -->
+      <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">🛒 <span id="cartCount" class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="pedido" class="card" style="max-width:720px;margin:28px auto;padding:18px;">
+      <h2>Hacer pedido / Contacto</h2>
+
+      <form id="orderForm" autocomplete="off">
+        <label for="name">Nombre completo</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="phone">Teléfono / WhatsApp</label>
+        <input id="phone" name="phone" type="text" required>
+
+        <label for="address">Dirección (si corresponde)</label>
+        <input id="address" name="address" type="text" placeholder="Calle, número, localidad">
+
+        <label for="note">Observaciones (opcional)</label>
+        <textarea id="note" name="note" rows="4" placeholder="Sin cebolla, doble queso..."></textarea>
+
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="btn-primary">Enviar pedido</button>
+          <button type="reset" class="btn-secondary" style="border:1px solid #ddd;background:transparent;">Limpiar</button>
+        </div>
+      </form>
+
+      <!-- Mensaje de éxito (oculto por defecto) -->
+      <div id="mensaje-exito" style="display:none;margin-top:16px;padding:14px;border-radius:10px;background:var(--color-acento);color:var(--color-primario);font-weight:700;">
+        ¡Pedido listo! Gracias por tu compra 🍔
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 La Buena Hamburguesería</p>
+  </footer>
+
+  <!-- Contenedor del carrito + overlay (si ya los tenés en otros archivos no hace falta repetir) -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal: <span id="cartSubtotal">$0.00</span></div>
+        <div>Total: <strong id="cartTotal">$0.00</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button id="clearCart" class="cart-action">Vaciar carrito</button>
+        <button id="checkoutBtn" class="cart-action primary">Finalizar pedido</button>
+      </div>
+    </div>
+  </aside>
+  <div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS: ajustá ../ si tus HTML no están en una carpeta pages/ -->
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <!-- Script que evita el cierre/recarga al enviar y muestra el mensaje -->
+  <script>
+    (function(){
+      const form = document.getElementById('orderForm');
+      const mensaje = document.getElementById('mensaje-exito');
+
+      function readCart() {
+        try { return JSON.parse(localStorage.getItem('lb_cart') || '[]'); } catch { return []; }
+      }
+      function clearCart() {
+        localStorage.removeItem('lb_cart');
+        const cnt = document.getElementById('cartCount');
+        if (cnt) cnt.textContent = 0;
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault(); // evita que la página se recargue
+
+        // recolectamos datos del form
+        const name = (document.getElementById('name').value || '').trim();
+        const phone = (document.getElementById('phone').value || '').trim();
+        const address = (document.getElementById('address').value || '').trim();
+        const note = (document.getElementById('note').value || '').trim();
+
+        // recogemos carrito
+        const items = readCart();
+        const totalItems = items.reduce((s,it)=> s + (it.qty||0), 0);
+        const subtotal = items.reduce((s,it)=> s + ((it.price||0) * (it.qty||1)), 0);
+
+        // crear y guardar pedido en localStorage (demo)
+        const order = {
+          id: Date.now(),
+          date: new Date().toISOString(),
+          customer: { name, phone, address, note },
+          items,
+          totalItems,
+          subtotal
+        };
+        localStorage.setItem('lb_lastOrder', JSON.stringify(order));
+
+        // mostrar mensaje y limpiar carrito/form
+        mensaje.style.display = 'block';
+        form.reset();
+        clearCart();
+
+        // ocultar mensaje después de 5s (opcional)
+        setTimeout(()=> { mensaje.style.display = 'none'; }, 5000);
+      });
+    })();
+  </script>
+</body>
+</html>

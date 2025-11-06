@@ -1,0 +1,144 @@
+/* ======== PALETA DE COLORES ======== */
+:root {
+  --color-fondo: #fff8ee;       /* Beige claro */
+  --color-primario: #2b1d0e;    /* Marrón oscuro */
+  --color-secundario: #ff8c00;  /* Naranja */
+  --color-acento: #ffd166;      /* Amarillo suave */
+  --color-resalte: #d62828;     /* Rojo tomate */
+  --color-texto: #333;          /* Gris oscuro */
+}
+
+/* ======== ESTILOS GENERALES ======== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ======== HEADER Y NAV ======== */
+header {
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--color-secundario);
+}
+
+/* ======== MAIN ======== */
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+main h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--color-primario);
+}
+
+/* ======= Carrito (sidebar) ======= */
+.cart-btn {
+  position: relative;
+  background: var(--color-primario);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight:700;
+}
+
+.cart-count {
+  background: var(--color-secundario);
+  color: #081221;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  font-weight:700;
+  font-size: 0.9rem;
+}
+
+/* overlay */
+.cart-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 90;
+}
+
+/* sidebar */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 360px;
+  max-width: calc(100% - 40px);
+  height: 100%;
+  background: #fff;
+  color: var(--color-texto);
+  box-shadow: -8px 0 30px rgba(0,0,0,0.25);
+  z-index: 100;
+  transition: right 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+/* open state */
+.cart-sidebar.open { right: 0; }
+.cart-overlay.show { display: block; }
+
+/* header */
+.cart-header { display:flex;justify-content:space-between;align-items:center; }
+.cart-header h3 { margin:0; color:var(--color-primario); }
+
+/* items */
+.cart-items { overflow:auto; flex:1; padding-right:6px; }
+.cart-item { display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee; }
+.cart-item img { width:64px;height:64px;object-fit:cover;border-radius:8px }
+.cart-item .info { flex:1; }
+.cart-item .info h4 { margin:0 0 6px;font-size:0.95rem }
+.cart-item .info p { margin:0;font-size:0.9rem;color:#666 }
+.qty-controls { display:flex;align-items:center;gap:8px;margin-top:8px }
+.qty-controls button { padding:4px 8px;border-radius:6px;border:1px solid #ddd;background:#fafafa;cursor:pointer }
+
+/* footer */
+.cart-footer { border-top:1px solid #eee;padding-top:10px }
+.cart-summary { display:flex;flex-direction:column;gap:6px;margin-bottom:8px }
+.cart-actions { display:flex;gap:8px }
+.cart-action { flex:1;padding:10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer }
+.cart-action.primary { background:var(--color-secundario);color:#081221;border:none;font-weight:700 }
+
+
+
